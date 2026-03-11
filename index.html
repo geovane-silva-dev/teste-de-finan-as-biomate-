@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Estoque Fácil</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>📦 Estoque Fácil</h1>
+      <button id="clearStorageBtn" class="danger">Limpar dados</button>
+    </header>
+
+    <main class="layout">
+      <section class="card">
+        <h2>Novo produto</h2>
+        <form id="productForm">
+          <div class="grid">
+            <label>
+              Nome
+              <input type="text" id="name" required placeholder="Ex: Teclado" />
+            </label>
+            <label>
+              Categoria
+              <input type="text" id="category" required placeholder="Ex: Periféricos" />
+            </label>
+            <label>
+              Quantidade
+              <input type="number" id="quantity" min="0" required />
+            </label>
+            <label>
+              Preço unitário (R$)
+              <input type="number" id="price" min="0" step="0.01" required />
+            </label>
+            <label>
+              Estoque mínimo
+              <input type="number" id="minStock" min="0" value="5" required />
+            </label>
+          </div>
+          <button type="submit">Salvar produto</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Resumo</h2>
+        <div class="stats">
+          <article>
+            <p>Itens cadastrados</p>
+            <strong id="totalItems">0</strong>
+          </article>
+          <article>
+            <p>Quantidade total</p>
+            <strong id="totalQuantity">0</strong>
+          </article>
+          <article>
+            <p>Valor em estoque</p>
+            <strong id="stockValue">R$ 0,00</strong>
+          </article>
+          <article>
+            <p>Baixo estoque</p>
+            <strong id="lowStockCount">0</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="card full">
+        <div class="table-header">
+          <h2>Produtos</h2>
+          <input id="search" type="search" placeholder="Buscar por nome ou categoria..." />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Categoria</th>
+                <th>Quantidade</th>
+                <th>Preço</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="productTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <template id="rowTemplate">
+      <tr>
+        <td data-field="name"></td>
+        <td data-field="category"></td>
+        <td data-field="quantity"></td>
+        <td data-field="price"></td>
+        <td data-field="total"></td>
+        <td data-field="status"></td>
+        <td>
+          <button data-action="add">+1</button>
+          <button data-action="remove">-1</button>
+          <button data-action="delete" class="danger">Excluir</button>
+        </td>
+      </tr>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
